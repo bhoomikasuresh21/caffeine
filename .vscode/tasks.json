@@ -65,6 +65,16 @@
       "detail": "Run share.bat to get a temporary https://....tunnelmole.net link that works on phones and other PCs (needs Node.js; keep the terminal open)"
     },
     {
+      "label": "Caffeine: Deploy public preview (GitHub Pages)",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "deploy-pages.bat"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "detail": "Run deploy-pages.bat to publish the permanent GitHub Pages preview (https://bhoomikasuresh21.github.io/caffeine/); needs Node.js"
+    },
+    {
       "label": "Caffeine: Setup (first time)",
       "type": "shell",
       "command": "powershell",

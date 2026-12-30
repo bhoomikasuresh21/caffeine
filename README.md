@@ -60,6 +60,7 @@ The `.vscode` folder sets the project up for [Visual Studio Code](https://code.v
    | **Caffeine: Build** (also `Ctrl+Shift+B`) | Compile `bin\caffeine.exe` |
    | **Caffeine: Start website** | Run `start.bat` — starts the server and opens the browser |
    | **Caffeine: Share publicly** | Run `share.bat` — opens a temporary public link for phones and other PCs (see below) |
+   | **Caffeine: Deploy public preview** | Run `deploy-pages.bat` — publish the permanent GitHub Pages copy of the website |
    | **Caffeine: Setup (first time)** | Download the compiler/SQLite if missing, then build |
    | **Caffeine: Test JSON (unit)** | Compile and run the 52 JSON checks (no server needed) |
    | **Caffeine: Test API** | Run `tests\test_api.py` (start the server first; use a second terminal) |
@@ -107,8 +108,35 @@ Things to know:
 - On the **same Wi-Fi** you do not need a tunnel at all: other devices can open
   `http://<your-computer's-IP>:8080` (for example `http://192.168.1.20:8080`)
   while the server runs; allow Caffeine through Windows Firewall if asked.
-- Prefer a permanent home? Any static host will serve `public/` for the pages,
-  but the C checkout and orders need the C server running somewhere.
+- For a **permanent** public link that keeps working when your PC is off, see
+  **Permanent public link (GitHub Pages preview)** just below.
+
+### Permanent public link (GitHub Pages preview)
+
+GitHub Pages gives the project a public HTTPS address that stays online even
+when your computer is off: **<https://bhoomikasuresh21.github.io/caffeine/>**.
+
+A free Pages site can only serve static files, so this online copy does not
+run the C server. Instead, `deploy\build-pages.js` copies `public\` and adds a
+small file, `js/static-demo.js`, that answers the `/api/...` calls inside the
+visitor's browser (same URLs and JSON shapes as the C backend, with the menu
+bundled from `deploy\static-products.json`). A thin bar at the top of the page
+says it is the public preview. Demo orders placed there are checked, priced
+and saved only in that visitor's browser (`localStorage` key
+`caffeine.static.orders.v1`), so every visitor sees only their own orders.
+
+Publish a new version after you change the website:
+
+1. Edit files in `public\` as usual and test on `http://localhost:8080`.
+2. If you changed the menu in `seed.sql`, refresh the snapshot with the server
+   running: `curl.exe -s http://127.0.0.1:8080/api/products -o deploy\static-products.json`
+3. Double-click **`deploy-pages.bat`** (or run the VS Code task **Caffeine:
+   Deploy public preview**). It needs Node.js, pushes the built copy to the
+   `gh-pages` branch, and the live link updates after a minute or so.
+
+The real checkout (SQLite database, every visitor's orders stored on the
+server) exists only while the C server is running — on your computer or on any
+machine where `bin\caffeine.exe` can run.
 
 ---
 
@@ -152,6 +180,11 @@ much an order costs — the server looks up every price in the database.
 caffeine/
 ├─ start.bat               Double-click me: start server + open browser
 ├─ share.bat               Temporary public link (https://….tunnelmole.net) for phones / other PCs
+├─ deploy-pages.bat        Publish the permanent GitHub Pages preview (https://bhoomikasuresh21.github.io/caffeine/)
+├─ deploy/
+│  ├─ build-pages.js       Builds public/ + js/static-demo.js and pushes it to the gh-pages branch
+│  ├─ static-demo.template.js  Browser stand-in for the JSON API, used only by the Pages copy
+│  └─ static-products.json Menu snapshot (the 9 drinks) bundled into the Pages copy
 ├─ build.bat               Compile the C backend into bin\caffeine.exe
 ├─ setup.ps1               One-time download of the compiler / SQLite (if missing)
 ├─ bin/caffeine.exe        The compiled server (created by build.bat)
@@ -599,6 +632,13 @@ This is a learning/demo project, not an online shop. On purpose:
   Anyone with the link can browse the demo,
   place demo orders and read `GET /api/orders` — there is no login, so share it
   only with people you trust.
+- **The GitHub Pages preview is static.** The online copy at
+  <https://bhoomikasuresh21.github.io/caffeine/> runs without the C server: its
+  menu comes from a bundled snapshot (`deploy\static-products.json`), and demo
+  orders are checked, priced and stored in each visitor's own browser only —
+  nothing is sent to a server and other visitors cannot see those orders. The
+  SQLite database and server-side pricing described in this README apply
+  whenever the real `caffeine.exe` server is running.
 
 ---
 

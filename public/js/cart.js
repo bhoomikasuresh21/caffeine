@@ -21,6 +21,10 @@
 
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+  // True only in the GitHub Pages public preview (js/static-demo.js sets it):
+  // there the order is priced in the browser instead of by the C backend.
+  const isPublicPreview = !!(Caffeine && Caffeine.staticDemo);
+
   const ICONS = {
     trash:
       '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>',
@@ -332,8 +336,11 @@
         '<span class="eyebrow eyebrow--plain">Demo order confirmed</span>' +
         '<h2>Thank you, ' + escapeHtml(firstName) + '!</h2>' +
         '<p class="confirmation__id"><span>Order ID</span><strong>' + escapeHtml(order.order_id) + '</strong></p>' +
-        '<p class="confirmation__text">Your order was checked, priced and saved by the Caffeine C backend. ' +
-          'Keep this order ID for your records.</p>' +
+        '<p class="confirmation__text">' +
+          (isPublicPreview
+            ? 'Your order was checked and priced in this browser by the public preview. It is saved on this device only.'
+            : 'Your order was checked, priced and saved by the Caffeine C backend. Keep this order ID for your records.') +
+          '</p>' +
         '<div class="confirmation__meta">' +
           '<div><span>Customer</span><strong>' + escapeHtml(order.customer.name) + '</strong></div>' +
           '<div><span>Fulfilment</span><strong>' + escapeHtml(fulfillmentText) + '</strong></div>' +
@@ -344,7 +351,9 @@
           '</span><strong>' + formatINR(order.total) + '</strong></div>' +
         '<div class="notice">' + ICONS.info +
           '<p><strong>This is a demonstration order.</strong> No payment was collected and no real coffee is being prepared. ' +
-          'The order is stored only in this project\'s local demo database.</p>' +
+          (isPublicPreview
+            ? 'The order is stored only in this browser, not on a server.</p>'
+            : 'The order is stored only in this project\'s local demo database.</p>') +
         '</div>' +
         '<div class="confirmation__actions">' +
           '<a class="btn btn--dark" href="shop.html">Order Again' + ICONS.arrow + '</a>' +
