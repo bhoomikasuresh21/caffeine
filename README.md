@@ -89,7 +89,11 @@ Things to know:
 - It needs **Node.js** (the LTS installer from <https://nodejs.org>) and an
   internet connection. The first run downloads the small tunnel program.
 - The address is **temporary and random**: every run gives a new link, and it
-  stops working when you close the window or turn off the PC.
+  stops working when you close the window or turn off the PC. The free tunnel
+  service also ends tunnels after 12 hours, and it can drop a link sooner if
+  your internet connection hiccups. If the link stops opening, just run
+  `share.bat` again — you get a fresh link in a few seconds (send the new one
+  to your visitors).
 - It is the **same demo site**, so visitors can place demo orders (no payment)
   and anyone with the link can call `/api/orders`. Share it only with people
   you trust, and do not type real personal details into the demo.
@@ -583,7 +587,9 @@ This is a learning/demo project, not an online shop. On purpose:
   admin panel or payment gateway.
 - **Public sharing is temporary.** `share.bat` uses a free third-party tunnel,
   so the link only works while your PC is on and the `share.bat` window is
-  open, and it changes on every run. Anyone with the link can browse the demo,
+  open, and it changes on every run. The free tunnel ends after 12 hours and
+  can drop earlier if the connection hiccups; run `share.bat` again for a new
+  link. Anyone with the link can browse the demo,
   place demo orders and read `GET /api/orders` — there is no login, so share it
   only with people you trust.
 
