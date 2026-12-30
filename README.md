@@ -137,8 +137,11 @@ Publish a new version after you change the website:
 2. If you changed the menu in `seed.sql`, refresh the snapshot with the server
    running: `curl.exe -s http://127.0.0.1:8080/api/products -o deploy\static-products.json`
 3. Double-click **`deploy-pages.bat`** (or run the VS Code task **Caffeine:
-   Deploy public preview**). It needs Node.js, pushes the built copy to the
-   `gh-pages` branch, and the live link updates after a minute or so.
+   Deploy public preview**). It needs Node.js and pushes the built copy to the
+   `gh-pages` branch. A small GitHub Actions workflow
+   (`.github/workflows/pages.yml`) then publishes that branch to Pages; the
+   live link updates after a minute or so. You can watch it in the repository's
+   **Actions** tab, or start it by hand with **Run workflow**.
 
 The real checkout (SQLite database, every visitor's orders stored on the
 server) exists only while the C server is running — on your computer or on any

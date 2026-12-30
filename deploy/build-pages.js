@@ -56,6 +56,14 @@ function copyWebsite() {
   fs.cpSync(PUBLIC_DIR, OUT_DIR, { recursive: true });
   // .nojekyll tells GitHub Pages to serve the files exactly as they are.
   fs.writeFileSync(path.join(OUT_DIR, '.nojekyll'), '');
+  // The GitHub Actions workflow that publishes gh-pages must exist on the
+  // gh-pages branch too, because a "push" trigger reads it from that branch.
+  const workflow = path.join(ROOT, '.github', 'workflows', 'pages.yml');
+  if (fs.existsSync(workflow)) {
+    const workflowCopy = path.join(OUT_DIR, '.github', 'workflows', 'pages.yml');
+    fs.mkdirSync(path.dirname(workflowCopy), { recursive: true });
+    fs.copyFileSync(workflow, workflowCopy);
+  }
   step('Copied public\\ to build\\pages\\');
 }
 
