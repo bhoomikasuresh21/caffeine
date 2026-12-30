@@ -7,6 +7,12 @@ Everything runs locally on Windows: one small `.exe` serves the pages, answers
 the JSON API and stores demo orders in a SQLite file. No Python, PHP, Node.js
 or internet connection is needed at runtime.
 
+**Live online preview:** <https://bhoomikasuresh21.github.io/caffeine/> — a
+permanent GitHub Pages copy of the website. It runs without the C server and
+saves demo orders in each visitor's browser; see
+[Permanent public link](#permanent-public-link-github-pages-preview) for how it
+works and how to update it.
+
 The design is a warm, editorial coffee-shop look: cream `#F3E8D5` paper,
 beige `#D2B48C`, caramel `#B77A3B`, coffee brown `#654321` and dark espresso
 `#2C1B12`, with Playfair Display headings, Lora body text and self-hosted
