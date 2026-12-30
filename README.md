@@ -81,8 +81,10 @@ different PC or phone open your site:
    `https://abc123-ip-….tunnelmole.net`. That link is your live website — open
    it on any phone or PC with internet, or send it to a friend.
 3. **Keep both windows open** (the `share.bat` window and the server window)
-   while people are visiting. Press `Ctrl+C` in the `share.bat` window to close
-   the public link; the local site keeps working.
+   while people are visiting. If the link ever stops working, `share.bat`
+   waits a few seconds and prints a **fresh link** by itself — send the newest
+   address to your visitors. Press `Ctrl+C` in the `share.bat` window to stop
+   sharing; the local site keeps working.
 
 Things to know:
 
@@ -91,9 +93,13 @@ Things to know:
 - The address is **temporary and random**: every run gives a new link, and it
   stops working when you close the window or turn off the PC. The free tunnel
   service also ends tunnels after 12 hours, and it can drop a link sooner if
-  your internet connection hiccups. If the link stops opening, just run
-  `share.bat` again — you get a fresh link in a few seconds (send the new one
-  to your visitors).
+  your internet connection hiccups. `share.bat` handles this for you: when a
+  link drops it automatically creates a new one and prints the new address.
+  Always send visitors the **newest** link shown in the window. If you closed
+  the window, just run `share.bat` again.
+- Only a `share.bat` window that you keep open counts. A link that someone (or
+  a helper tool) started in the background belongs to that background job and
+  stops when the job ends, even if the server is still running.
 - It is the **same demo site**, so visitors can place demo orders (no payment)
   and anyone with the link can call `/api/orders`. Share it only with people
   you trust, and do not type real personal details into the demo.
@@ -588,8 +594,9 @@ This is a learning/demo project, not an online shop. On purpose:
 - **Public sharing is temporary.** `share.bat` uses a free third-party tunnel,
   so the link only works while your PC is on and the `share.bat` window is
   open, and it changes on every run. The free tunnel ends after 12 hours and
-  can drop earlier if the connection hiccups; run `share.bat` again for a new
-  link. Anyone with the link can browse the demo,
+  can drop earlier if the connection hiccups; leave the `share.bat` window open
+  and it prints a fresh link automatically (send visitors the newest one).
+  Anyone with the link can browse the demo,
   place demo orders and read `GET /api/orders` — there is no login, so share it
   only with people you trust.
 

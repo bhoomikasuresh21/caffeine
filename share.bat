@@ -47,6 +47,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
+:share
 echo  Opening a public tunnel. The first run may take a few seconds to download
 echo  the tunnel program...
 echo.
@@ -56,9 +57,16 @@ echo  Share that https link with anyone. Keep this window open while they browse
 echo  Press Ctrl+C to close the public link - the local site keeps running.
 echo.
 
+rem 3. tunnelmole runs in the foreground. If the connection drops, the program
+rem    ends and we simply loop back to :share to ask the service for a fresh
+rem    link after a short pause (free links are temporary and can expire).
 call npx -y tunnelmole 8080
 
 echo.
-echo  The public link has closed. Your site is still on this computer at
+echo  The public link above has closed. Your site is still on this computer at
 echo  http://localhost:8080 while the Caffeine server window stays open.
-pause
+echo  Waiting a few seconds, then creating a fresh link...
+echo  Press Ctrl+C to stop sharing.
+echo.
+ping -n 8 127.0.0.1 >nul
+goto :share
