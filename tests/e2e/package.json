@@ -1,0 +1,12 @@
+{
+  "name": "caffeine-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Optional browser end-to-end checks for the Caffeine site (Playwright driving the Chrome already installed on Windows).",
+  "scripts": {
+    "test": "node e2e.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

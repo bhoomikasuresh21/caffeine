@@ -94,6 +94,7 @@ int main(int argc, char **argv)
     const char *env_port = getenv("CAFFEINE_PORT");
     char error[512];
     int i;
+    int server_result;
 
     /* Let Windows show our UTF-8 output (rupee sign, accents) correctly. */
     SetConsoleOutputCP(65001);
@@ -146,10 +147,11 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    server_run(port);
+    /* Non-zero when the port is busy or Winsock fails, so start.bat can warn. */
+    server_result = server_run(port);
 
     db_shutdown();
     log_write("INFO", "Caffeine server stopped");
     log_close();
-    return 0;
+    return server_result == 0 ? 0 : 1;
 }
