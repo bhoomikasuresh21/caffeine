@@ -1,0 +1,38 @@
+{
+  "files.encoding": "utf8",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "editor.formatOnSave": false,
+  "editor.tabSize": 2,
+  "editor.rulers": [100],
+  "[c]": {
+    "editor.tabSize": 4
+  },
+  "C_Cpp.default.cStandard": "c11",
+  "C_Cpp.default.includePath": ["${workspaceFolder}/backend/include", "${workspaceFolder}/backend/src"],
+  "C_Cpp.default.defines": ["_WIN32", "WIN32"],
+  "search.exclude": {
+    "**/tools": true,
+    "**/build": true,
+    "**/bin": true,
+    "**/data": true,
+    "**/logs": true,
+    "**/tests/e2e/node_modules": true,
+    "**/tests/screenshots": true,
+    "backend/vendor/sqlite3.c": true
+  },
+  "files.watcherExclude": {
+    "**/tools/**": true,
+    "**/build/**": true,
+    "**/bin/**": true,
+    "**/data/**": true,
+    "**/logs/**": true,
+    "**/tests/e2e/node_modules/**": true
+  },
+  "files.exclude": {
+    "**/tests/e2e/node_modules": true,
+    "**/tests/screenshots": true,
+    "**/tests/test_json.exe": true,
+    "**/__pycache__": true
+  }
+}

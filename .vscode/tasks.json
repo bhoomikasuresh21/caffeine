@@ -1,0 +1,102 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Caffeine: Build",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "build.bat"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"],
+      "presentation": { "reveal": "always", "clear": true, "panel": "shared" },
+      "detail": "Compile the C backend and SQLite into bin\\caffeine.exe"
+    },
+    {
+      "label": "Caffeine: Build (debug symbols)",
+      "type": "shell",
+      "command": "tools\\w64devkit\\bin\\gcc.exe",
+      "args": [
+        "-std=c11",
+        "-g",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Ibackend\\include",
+        "-Ibackend\\src",
+        "backend\\src\\main.c",
+        "backend\\src\\server.c",
+        "backend\\src\\api.c",
+        "backend\\src\\db.c",
+        "backend\\src\\json.c",
+        "backend\\src\\log.c",
+        "build\\sqlite3.o",
+        "-o",
+        "bin\\caffeine-debug.exe",
+        "-lws2_32",
+        "-static"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": ["$gcc"],
+      "presentation": { "reveal": "always", "clear": true, "panel": "shared" },
+      "detail": "Unoptimised build with debug info for bin\\caffeine-debug.exe (used by the debugger)"
+    },
+    {
+      "label": "Caffeine: Start website",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "start.bat"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "detail": "Run start.bat (builds if needed, starts the server and opens http://localhost:8080)"
+    },
+    {
+      "label": "Caffeine: Setup (first time)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "setup.ps1"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "detail": "Download the compiler/SQLite if missing, then build"
+    },
+    {
+      "label": "Caffeine: Test JSON (unit)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "New-Item -ItemType Directory -Force build | Out-Null; & .\\tools\\w64devkit\\bin\\gcc.exe -std=c11 -O2 -Wall -Wextra -Wpedantic -Ibackend\\src tests\\test_json.c backend\\src\\json.c -o tests\\test_json.exe; if ($LASTEXITCODE -eq 0) { & .\\tests\\test_json.exe }"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": ["$gcc"],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "detail": "Compile and run tests\\test_json.exe (52 checks, needs no server)"
+    },
+    {
+      "label": "Caffeine: Test API (server must be running)",
+      "type": "shell",
+      "command": "python",
+      "args": ["-W", "ignore", "tests\\test_api.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "detail": "Run the 27 HTTP/API checks against http://127.0.0.1:8080 (start the server first)"
+    },
+    {
+      "label": "Caffeine: Test browser E2E (server must be running)",
+      "type": "shell",
+      "command": "node",
+      "args": ["e2e.js"],
+      "options": { "cwd": "${workspaceFolder}\\tests\\e2e" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "detail": "Drive the real site in headless Chrome (run 'npm install' in tests\\e2e once first)"
+    }
+  ]
+}

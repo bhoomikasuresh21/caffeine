@@ -45,6 +45,29 @@ Requirements:
   `tools\w64devkit` (see [section 6](#6-rebuilding-from-source)). If that
   folder is missing, run `setup.ps1` once — it downloads the compiler for you.
 
+### Working in VS Code
+
+The `.vscode` folder sets the project up for [Visual Studio Code](https://code.visualstudio.com/):
+
+1. Open VS Code, choose **File → Open Folder…**, and pick this project folder (or
+   run `code .` inside it).
+2. Install the recommended extensions when VS Code asks (C/C++ tooling, Python,
+   and optionally REST Client for trying the API by hand).
+3. Use **Terminal → Run Task…** to run any of these:
+
+   | Task | What it does |
+   | --- | --- |
+   | **Caffeine: Build** (also `Ctrl+Shift+B`) | Compile `bin\caffeine.exe` |
+   | **Caffeine: Start website** | Run `start.bat` — starts the server and opens the browser |
+   | **Caffeine: Setup (first time)** | Download the compiler/SQLite if missing, then build |
+   | **Caffeine: Test JSON (unit)** | Compile and run the 52 JSON checks (no server needed) |
+   | **Caffeine: Test API** | Run `tests\test_api.py` (start the server first; use a second terminal) |
+   | **Caffeine: Test browser E2E** | Run `tests\e2e\e2e.js` in headless Chrome (run `npm install` in `tests\e2e` once; server must be running) |
+
+4. Press **F5** to build an unoptimised copy and start the server under the
+   debugger. Set breakpoints in `backend\src\*.c` first. Stop the normal server
+   (or use another port) so port 8080 is free.
+
 ---
 
 ## 2. What is in the website
@@ -126,6 +149,7 @@ caffeine/
 │  ├─ test_api.py          HTTP/API test suite (Python standard library only)
 │  └─ e2e/e2e.js           Optional browser end-to-end checks (Playwright)
 ├─ docs/design.md          Design document and decisions
+├─ .vscode/                VS Code build/run/test tasks, settings and debug config
 └─ tools/w64devkit/        Bundled C compiler used by build.bat
 ```
 
