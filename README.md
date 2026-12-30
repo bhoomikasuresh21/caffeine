@@ -59,6 +59,7 @@ The `.vscode` folder sets the project up for [Visual Studio Code](https://code.v
    | --- | --- |
    | **Caffeine: Build** (also `Ctrl+Shift+B`) | Compile `bin\caffeine.exe` |
    | **Caffeine: Start website** | Run `start.bat` — starts the server and opens the browser |
+   | **Caffeine: Share publicly** | Run `share.bat` — opens a temporary public link for phones and other PCs (see below) |
    | **Caffeine: Setup (first time)** | Download the compiler/SQLite if missing, then build |
    | **Caffeine: Test JSON (unit)** | Compile and run the 52 JSON checks (no server needed) |
    | **Caffeine: Test API** | Run `tests\test_api.py` (start the server first; use a second terminal) |
@@ -67,6 +68,37 @@ The `.vscode` folder sets the project up for [Visual Studio Code](https://code.v
 4. Press **F5** to build an unoptimised copy and start the server under the
    debugger. Set breakpoints in `backend\src\*.c` first. Stop the normal server
    (or use another port) so port 8080 is free.
+
+### Share it on your phone or another PC (temporary public link)
+
+`http://localhost:8080` only works on this computer. To let someone on a
+different PC or phone open your site:
+
+1. Double-click **`share.bat`** (or run the VS Code task **Caffeine: Share
+   publicly**). It starts the server if needed, then opens a secure public
+   tunnel with the free [tunnelmole](https://tunnelmole.com) service.
+2. After a few seconds the window prints a link such as
+   `https://abc123-ip-….tunnelmole.net`. That link is your live website — open
+   it on any phone or PC with internet, or send it to a friend.
+3. **Keep both windows open** (the `share.bat` window and the server window)
+   while people are visiting. Press `Ctrl+C` in the `share.bat` window to close
+   the public link; the local site keeps working.
+
+Things to know:
+
+- It needs **Node.js** (the LTS installer from <https://nodejs.org>) and an
+  internet connection. The first run downloads the small tunnel program.
+- The address is **temporary and random**: every run gives a new link, and it
+  stops working when you close the window or turn off the PC.
+- It is the **same demo site**, so visitors can place demo orders (no payment)
+  and anyone with the link can call `/api/orders`. Share it only with people
+  you trust, and do not type real personal details into the demo.
+- The free address contains your internet connection's public IP address.
+- On the **same Wi-Fi** you do not need a tunnel at all: other devices can open
+  `http://<your-computer's-IP>:8080` (for example `http://192.168.1.20:8080`)
+  while the server runs; allow Caffeine through Windows Firewall if asked.
+- Prefer a permanent home? Any static host will serve `public/` for the pages,
+  but the C checkout and orders need the C server running somewhere.
 
 ---
 
@@ -109,6 +141,7 @@ much an order costs — the server looks up every price in the database.
 ```text
 caffeine/
 ├─ start.bat               Double-click me: start server + open browser
+├─ share.bat               Temporary public link (https://….tunnelmole.net) for phones / other PCs
 ├─ build.bat               Compile the C backend into bin\caffeine.exe
 ├─ setup.ps1               One-time download of the compiler / SQLite (if missing)
 ├─ bin/caffeine.exe        The compiled server (created by build.bat)
@@ -548,6 +581,11 @@ This is a learning/demo project, not an online shop. On purpose:
   network open the site too).
 - **Prices are fixed in Indian rupees** (₹, `INR`) in `seed.sql`; there is no
   admin panel or payment gateway.
+- **Public sharing is temporary.** `share.bat` uses a free third-party tunnel,
+  so the link only works while your PC is on and the `share.bat` window is
+  open, and it changes on every run. Anyone with the link can browse the demo,
+  place demo orders and read `GET /api/orders` — there is no login, so share it
+  only with people you trust.
 
 ---
 

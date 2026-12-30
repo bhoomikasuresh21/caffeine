@@ -54,6 +54,17 @@
       "detail": "Run start.bat (builds if needed, starts the server and opens http://localhost:8080)"
     },
     {
+      "label": "Caffeine: Share publicly (temporary link)",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "share.bat"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "detail": "Run share.bat to get a temporary https://....tunnelmole.net link that works on phones and other PCs (needs Node.js; keep the terminal open)"
+    },
+    {
       "label": "Caffeine: Setup (first time)",
       "type": "shell",
       "command": "powershell",
