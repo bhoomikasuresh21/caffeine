@@ -1,0 +1,14 @@
+# Build output and local runtime data
+tools/
+bin/
+data/
+logs/
+*.o
+*.exe
+build/
+__pycache__/
+.superpowers/
+node_modules/
+.server.pid
+tests/screenshots/
+tests/e2e/node_modules/
